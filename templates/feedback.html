@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>💬 Give Feedback</h2>
+
+    <form method="post">
+        <input type="text" name="name" placeholder="Your Name"><br>
+        <input type="number" name="movie_id" placeholder="Movie ID"><br>
+        <input type="number" name="rating" placeholder="Rating (1-5)"><br>
+        <input type="text" name="comment" placeholder="Comment"><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>

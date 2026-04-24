@@ -1,0 +1,20 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h1>🎬 Movie Ticket Booking System</h1>
+
+    {% for movie in movies %}
+        <p>
+            <b>{{ movie[1] }}</b><br>
+            <a href="/book/{{ movie[0] }}">
+                <button>Book Now 🎟️</button>
+            </a>
+        </p>
+    {% endfor %}
+
+    <br>
+    <a href="/feedback">Feedback</a> |
+    <a href="/bookings">View Bookings</a>
+   
+
+</div>

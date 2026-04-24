@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>🎟️ Book Your Ticket</h2>
+
+    <form action="/confirm" method="post">
+
+        <input type="text" name="name" placeholder="Enter Name"><br>
+
+        <select name="show_id">
+        {% for show in shows %}
+            <option value="{{ show[0] }}">{{ show[2] }}</option>
+        {% endfor %}
+        </select><br>
+
+        <select name="seat_id">
+        {% for seat in seats %}
+            <option value="{{ seat[0] }}">{{ seat[2] }}</option>
+        {% endfor %}
+        </select><br>
+
+        <button type="submit">Confirm Booking 🎬</button>
+
+    
+
+    </form>
+</div>

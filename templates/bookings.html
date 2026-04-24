@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+
+<h2>🎟️ All Bookings</h2>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Show</th>
+    <th>Seat</th>
+    <th>Actions</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b[0] }}</td>
+    <td>{{ b[1] }}</td>
+    <td>{{ b[2] }}</td>
+    <td>{{ b[3] }}</td>
+
+   
+<td>
+    <!-- CANCEL -->
+    <a href="/cancel/{{ b[0] }}/{{ b[3] }}">
+        <button style="background:red;color:white;">Cancel</button>
+    </a>
+
+    <!-- UPDATE -->
+    <a href="/update/{{ b[0] }}">
+        <button style="background:orange;color:white;">Update</button>
+    </a>
+</td>
+    
+
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
